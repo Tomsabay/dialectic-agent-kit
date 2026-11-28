@@ -221,3 +221,46 @@ def test_prompt_leakage_linter_catches_case_specific_identifiers(tmp_path: Path)
     assert dirty_rep.passed is False
     assert len(dirty_rep.violations) == 1
     assert dirty_rep.violations[0]["identifier"] == "CheckoutLegacyController"
+
+
+# ---------------------------------------------------------------------------
+# 4. CLI End-to-End Tests (`python -m dialectic_kit`)
+# ---------------------------------------------------------------------------
+
+
+def test_cli_verify_citations_and_route_and_lint(tmp_path: Path) -> None:
+    import json
+    from dialectic_kit.cli import main
+
+    src = tmp_path / "svc.py"
+    src.write_text("def charge(amt):\n    assert amt > 0\n    return amt\n", encoding="utf-8")
+
+    cit_file = tmp_path / "cits.json"
+    cit_file.write_text(
+        json.dumps([{"file_path": "svc.py", "line": 2, "quote": "assert amt > 0"}]),
+        encoding="utf-8",
+    )
+    assert main(["verify-citations", "--root", str(tmp_path), "--input", str(cit_file)]) == 0
+
+    bad_cit = tmp_path / "bad_cits.json"
+    bad_cit.write_text(
+        json.dumps([{"file_path": "svc.py", "line": 2, "quote": "return 99999"}]),
+        encoding="utf-8",
+    )
+    assert main(["verify-citations", "--root", str(tmp_path), "--input", str(bad_cit)]) == 1
+
+    findings_file = tmp_path / "findings.json"
+    findings_file.write_text(
+        json.dumps(
+            [
+                {"scout_id": "a", "file_path": "web/x.ts", "line": 10, "stack": "web"},
+                {"scout_id": "b", "file_path": "web/x.ts", "line": 18, "stack": "web"},
+            ]
+        ),
+        encoding="utf-8",
+    )
+    assert main(["route", "--input", str(findings_file)]) == 0
+
+    prompt_file = tmp_path / "p.txt"
+    prompt_file.write_text("Inspect call graph carefully.\n", encoding="utf-8")
+    assert main(["lint-prompts", "--forbidden", "SecretTicket99,BadClass", str(prompt_file)]) == 0

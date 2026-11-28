@@ -4,13 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dialectic-agent-kit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Zero-dependency neuro-symbolic guardrails for production multi-agent systems: 0-token verbatim citation verification, deterministic consensus fast-path routing, and zero-leakage eval guards."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
 authors = [{name = "Shaofeng Zhao", email = "zhaoshaofeng892@gmail.com"}]
 keywords = ["ai-agents", "multi-agent", "llm-eval", "hallucination", "neuro-symbolic", "root-cause-analysis"]
+
+[project.scripts]
+dialectic-check = "dialectic_kit.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/Tomsabay/dialectic-agent-kit"
