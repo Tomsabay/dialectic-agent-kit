@@ -97,6 +97,7 @@ pytest -v
 Building a production **Auto-Triage, PR Review, or Multi-Agent Coding System** stuck on hallucinations, debate overturns, token explosion, or unmeasurable evals?
 
 - **Interactive 5-Failure-Mode Self-Diagnoser & Consulting Booking (中文)**：👉 **[https://stylefuse.top/agent-audit/](https://stylefuse.top/agent-audit/)**
+- **Official Alipay SkillPay One-Click Skill Package (¥9.90 买断制，即买即装进 Claude Code / Cursor / OpenClaw)**：👉 **[DIALECTIC 零幻觉护栏 on SkillPay](https://skillpay.alipay.com/shelf/product?productId=P0806000215821047&merchantId=2088522331444507)**
 - **Async Written Audits / Custom MVP Inquiries (EN/ZH)**：`zhaoshaofeng892@gmail.com`
 
 ### More Open-Source Engineering Tools by [@Tomsabay](https://github.com/Tomsabay)
