@@ -8,6 +8,11 @@
 >
 > **中文说明**：面向生产级多 Agent 查错 / 代码审查 / 自动排障系统的**零第三方依赖神经符号护栏工具包**——用 0-Token 机械校验把源码引文幻觉焊死在 `0%`，用确定性共识门禁根除“为了辩论把对的翻成错的”。
 
+
+```bash
+# Install as an Agent Skill (Claude Code / Codex / Cursor / Antigravity / OpenClaw)
+npx skills add Tomsabay/dialectic-agent-kit
+```
 ---
 
 ## Why This Exists (Battle-Tested Engineering Lessons)
